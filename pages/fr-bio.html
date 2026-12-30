@@ -38,11 +38,13 @@
         <h2 class="section-title">HISTOIRE DE YM</h2>
         <div class="hist">
           <div class="hist-card">
-            <div class="hist-image"><img src="../img/histoire.webp" alt="Yorik Blouin"></div>
-            <div class="hist-text">
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <div class="hist-image">
+                <img src="img/histoire.webp" alt="Yorik Blouin">
             </div>
-          </div>
+            <div class="hist-text">
+          <h1>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</h1>
+            </div>
+          </div>            
         </div>
       </div>
 </section>
@@ -52,7 +54,7 @@
         <h2 class="section-title">L'équipe<span>.</span></h2>
         <div class="bio-grid">
           <div class="bio-card">
-            <div class="bio-image"><img src="../img/ta-photo.jpg" alt="Yorik Blouin"></div>
+            <div class="bio-image"><img src="../ta-photo.jpg" alt="Yorik Blouin"></div>
             <div class="bio-text">
               <h3>Yorik Blouuuuinnn</h3>
               <p>Co-fondateur & Photographe</p>
@@ -60,7 +62,7 @@
           </div>
           <div class="bio-card">
             <div class="bio-image">
-              <img src="../img/photo-Matthieu.jpg" alt="Matthieu Chouinard">
+              <img src="../photo-Matthieu.jpg" alt="Matthieu Chouinard">
             </div>
             <div class="bio-text">
               <h3>Matthieu Chouinard</h3>
@@ -112,6 +114,37 @@
         <img src="#" alt="Full view">
     </div>
 
-    <script src="../js/script.js"></script>
+    <script>
+        const burger = document.getElementById('burger');
+        const nav = document.querySelector('.nav-links');
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const closeBtn = document.querySelector('.close-lightbox');
+
+        galleryItems.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.classList.add('active');
+                lightboxImg.src = img.src;
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) closeBtn.click();
+        });
+    </script>
 </body>
+
+
 </html>
